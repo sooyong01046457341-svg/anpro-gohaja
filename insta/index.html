@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="러닝·인스타함 — 인스타 릴스·유튜브·쇼츠 제목과 캡션·해시태그 모음">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="인스타함">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+
+<title>러닝·인스타함</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F6;
+    --text: #111214;
+    --quiet: #626873;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --amber: #B45309;
+    --amber-bg: #FDF0DC;
+    --green: #15803D;
+    --green-bg: #E6F4EB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --amber: #FBBF24;
+      --amber-bg: rgb(251 191 36 / .14);
+      --green: #4ADE80;
+      --green-bg: rgb(74 222 128 / .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px calc(40px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 2px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .updated { font-size: 13px; color: var(--quiet); }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .tab[aria-selected="true"] { background: var(--card); color: var(--text); }
+  .tab:active { transform: scale(.97); }
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+  .howto {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+  }
+  .howto b { color: var(--text); font-weight: 700; }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-head { display: flex; gap: 12px; align-items: flex-start; }
+  .num {
+    flex: 0 0 auto;
+    min-width: 54px;
+    height: 54px;
+    padding: 0 8px;
+    border-radius: 14px;
+    background: var(--key);
+    color: var(--on-key);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .num.shorts { min-width: 68px; font-size: 15px; }
+  .head-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .file { font-size: 12px; color: var(--quiet); line-height: 1.35; overflow-wrap: anywhere; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.review { color: var(--amber); background: var(--amber-bg); }
+  .tag.done { color: var(--green); background: var(--green-bg); }
+  .tag.none { color: var(--quiet); background: var(--fill); }
+  .chip { font-size: 12px; font-weight: 600; color: var(--quiet); background: var(--fill); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+  .item-desc { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--quiet); }
+  .item-desc a { color: var(--text); }
+  .warn { color: var(--amber); font-weight: 700; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 46px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn.primary { background: var(--key); color: var(--on-key); }
+  .btn:active { transform: scale(.97); }
+  .btn.copied { background: var(--green-bg); color: var(--green); }
+  .btn.full { grid-column: 1 / -1; }
+  .slot {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .slot a { color: var(--text); font-weight: 700; }
+  .folder { display: flex; justify-content: center; }
+  .folder .btn { width: 100%; }
+  .footnote { font-size: 12.5px; color: var(--quiet); line-height: 1.5; padding: 0 4px; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    background: #111214;
+    color: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    z-index: 30;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-color-scheme: dark) {
+    .toast { background: #F4F5F7; color: #111214; }
+  }
+  .sheet {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 40;
+    padding: 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .sheet[hidden] { display: none; }
+  .sheet-box {
+    width: 100%;
+    max-width: 680px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  .sheet-title { font-size: 14px; font-weight: 700; }
+  .sheet-hint { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+  .sheet textarea { user-select: text; -webkit-user-select: text; }
+  .sheet textarea {
+    width: 100%;
+    height: 40vh;
+    border: 0;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px;
+    resize: none;
+  }
+
+  /* ---------- 넓은 화면(PC · 1000px 이상): 독립형 반응형 ----------
+     카드를 2열로 펼치고 탭 막대는 가운데 모은다. 폰 폭(기본)에서는 적용되지 않는다. */
+  @media (min-width: 1000px) {
+    .wrap { max-width: 1160px; padding: 24px 24px calc(40px + env(safe-area-inset-bottom)); }
+    h1 { font-size: 28px; }
+    .tabs { width: 100%; max-width: 640px; align-self: center; }
+    .panel.active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .panel.active > .howto, .panel.active > .folder, .panel.active > .footnote { grid-column: 1 / -1; }
+    .panel.active > .card { margin: 0; }
+    .panel.active > .card .slot { margin-top: auto; }
+  }
+</style>
+<script id="standalone-bootstrap">
+/* ── 독립형(standalone) 부트스트랩 — 피클 없이 브라우저에서 여는 파일용 ──
+   1) localStorage / sessionStorage 를 못 쓰는 브라우저 환경이면 메모리 저장소로 대체
+   2) 피클 미니앱에 저장돼 있던 값(SAVED)을 localStorage 에 '없을 때만' 심는다.
+      (이미 값이 있으면 건드리지 않음 — 브라우저에서 고친 내용 보존) */
+(function () {
+  var SAVED = {};
+  function memStore() {
+    var mem = {};
+    var s = {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; },
+      setItem: function (k, v) { mem[k] = String(v); },
+      removeItem: function (k) { delete mem[k]; },
+      clear: function () { mem = {}; },
+      key: function (i) { var ks = Object.keys(mem); return i < ks.length ? ks[i] : null; }
+    };
+    try { Object.defineProperty(s, "length", { get: function () { return Object.keys(mem).length; } }); } catch (e) {}
+    return s;
+  }
+  function ensureStore(name) {
+    var ok = false;
+    try {
+      var st = window[name];
+      st.setItem("__standalone_probe__", "1");
+      st.removeItem("__standalone_probe__");
+      ok = true;
+    } catch (e) { ok = false; }
+    if (!ok) {
+      var ms = memStore();
+      try { Object.defineProperty(window, name, { configurable: true, get: function () { return ms; } }); }
+      catch (e2) { try { window[name] = ms; } catch (e3) {} }
+    }
+  }
+  ensureStore("localStorage");
+  ensureStore("sessionStorage");
+  try {
+    var L = window.localStorage;
+    for (var k in SAVED) {
+      if (!Object.prototype.hasOwnProperty.call(SAVED, k)) continue;
+      try { if (L.getItem(k) === null) L.setItem(k, SAVED[k]); } catch (e4) {}
+    }
+  } catch (e5) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>러닝·인스타함</h1>
+    <span class="updated">2026-12-27 기준</span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="용도별 구분">
+    <button class="tab" id="tab-ig" role="tab" aria-selected="true" onclick="switchTab('ig')">인스타용</button>
+    <button class="tab" id="tab-yt" role="tab" aria-selected="false" onclick="switchTab('yt')">유튜브용</button>
+    <button class="tab" id="tab-shorts" role="tab" aria-selected="false" onclick="switchTab('shorts')">쇼츠</button>
+  </div>
+
+  <!-- ======================= 인스타용 ======================= -->
+  <section class="panel active" id="panel-ig" role="tabpanel">
+    <div class="howto">
+      <b>올리는 순서</b> — ① <b>Drive 영상 보기</b> → 다운로드 ② <b>캡션·해시태그 복사</b> → 인스타에 붙여넣기 ③ 업로드.<br>
+      순번은 <b>1번 → 6번</b> 차례대로 올리시면 돼요. (게시는 직접, 자동 게시 없음)<br>
+      <b>2번~6번</b>은 <b>60초 릴스 컷</b>으로 연결돼 있어요 — <b>Drive 영상 보기</b>를 누르면 그 카드의 릴스가 열립니다. (3~4분 풀버전은 <b>유튜브용</b> 탭에 그대로)<br>
+      <b>복사 버튼</b>을 누르면 바로 복사되거나, 안 되면 글이 뜨니 <b>길게 눌러 전체 선택 → 복사</b> 하세요.<br>
+      <b>해시태그는 인스타 제한(최대 5개)에 맞춰 5개씩</b>으로 정리돼 있어요.
+    </div>
+
+    <!-- 1번 빈자리 · 인스타 릴스 60초판 -->
+    <article class="card" id="ig-1">
+      <div class="card-head">
+        <span class="num">1번</span>
+        <div class="head-txt">
+          <h2 class="card-title">빈자리, 그리고 내 삶 — 인스타 릴스 60초판</h2>
+          <div class="file">2026-12-25_빈자리_그리고_내_삶_인스타릴스_60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="chip">릴스 · 56.60초</span>
+        <span class="chip">10.0MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 26. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhZULazKJhf/">https://www.instagram.com/ahnsooyong/reel/DhZULazKJhf/</a><br>
+      신규 60초 릴스판 · 소음 제거 · 한·영 자막 19줄 · 가족 출국 <b>2022년</b> · 조크 “얼굴에 비해 잘 지내지는 건 아닌데. / Not that I'm doing as well as I look, though.” · 엔딩 3.0초 (2026.01.01–12.08 총기록 3,727.07km · 494회 · 평균 6'27"/km)<br>
+      ▶ 빈자리 풀버전(2:08)은 유튜브 Shorts에 게시됨: <a href="https://www.youtube.com/shorts/oTay4lAsW4o">youtube.com/shorts/oTay4lAsW4o</a></p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhZULazKJhf/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1RxqBibOBBBPJ-kWkc5iT9Eqeyo-z2OGh/view?usp=drivesdk">Drive 영상 보기</a>
+        <a class="btn" href="https://www.youtube.com/shorts/oTay4lAsW4o">유튜브 Shorts 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig1-title', this)">제목 복사</button>
+        <button class="btn" type="button" onclick="copyKey('ig1-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 2번 목포 갓바위 · 인스타 릴스 60초판 (slot-reel-2 연결 완료) -->
+    <article class="card" id="ig-2">
+      <div class="card-head">
+        <span class="num">2번</span>
+        <div class="head-txt">
+          <h2 class="card-title">목포 갓바위 — 바다 냄새 맡으며 (인스타 릴스 60초판)</h2>
+          <div class="file">2026-12-22_목포_갓바위_릴스60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="tag done">60초 릴스 컷 준비 완료</span>
+        <span class="chip">릴스 · 57.83초</span>
+        <span class="chip">10.22 MiB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 26. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhZlwoKzO_4/">https://www.instagram.com/ahnsooyong/reel/DhZlwoKzO_4/</a><br>
+      인스타 릴스 60초 컷 · 하이라이트 7구간(인사 → 갓바위 공원 → 유럽의 가족, 이 냄새가 그립더라고 → 차 홍보 → 천연기념물 제500호 갓바위 → 삿갓 쓴 사람 → 목포 오시면 한번 들러보세요 · 고맙습니다) · 한·영 자막·소음 제거·피아노 BGM 그대로 · 엔딩 3.0초(‘고맙습니다’ 마지막 인사 프레임 정지, 거리 카드 없음) · 원본 720×720을 9:16 블러 배경 패딩(위아래 280px).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhZlwoKzO_4/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1nnC4gBkTYHILeakLJNke9pR2LytAOm5V/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig2-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('ig2-cap', this)">캡션·해시태그 복사</button>
+      </div>
+      <!-- slot-reel-2 : 2번 목포 갓바위 60초 릴스 컷 연결 완료 — 풀버전 안내 -->
+      <div class="slot" id="slot-reel-2">풀버전(3:00 · 24.6MB · 1:1 정사각 720×720 · 2026-12-22_목포_갓바위_3분_러닝_한영.mp4)은 유튜브용 탭 · <a href="https://drive.google.com/file/d/1Fp0XVFkWbdz7pkf4jonc95D8sisVXVmE/view?usp=drivesdk">Drive 풀버전 보기</a></div>
+    </article>
+
+    <!-- 3번 목포 평화광장 · 인스타 릴스 60초판 (slot-reel-3 연결 완료) -->
+    <article class="card" id="ig-3">
+      <div class="card-head">
+        <span class="num">3번</span>
+        <div class="head-txt">
+          <h2 class="card-title">목포 평화광장 우레탄길 — 초보 러너 코스 (인스타 릴스 60초판 · 맷돼지 수정본)</h2>
+          <div class="file">2026-12-22_목포_평화광장_릴스60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="tag done">60초 릴스 컷 준비 완료</span>
+        <span class="chip">릴스 · 58.90초</span>
+        <span class="chip">10.28 MiB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 26. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhZ3ixMzGJd/">https://www.instagram.com/ahnsooyong/reel/DhZ3ixMzGJd/</a><br>
+      <b>‘맷돼지’ 수정 반영본</b> · 인스타 릴스 60초 컷 · 하이라이트 7구간(해군 썰 → 나이 먹고 이렇게 달리고 있네요 → 월 300~400km 제 자랑입니다 → 목포 평화광장 → 맷돼지 러너 → 딱 일주일만 해보세요 → 편도 2km입니다 · 바이바이) · 편도 2km · 왕복 4km 우레탄길 · 한·영 자막·소음 제거·BGM 그대로 · 엔딩 3.0초(‘바이바이’ 마지막 인사 프레임 정지, 거리 카드 없음).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhZ3ixMzGJd/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1BqyKJ1wWKA7S5iInAFR_0gKYEA4NGSHR/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig3-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('ig3-cap', this)">캡션·해시태그 복사</button>
+      </div>
+      <!-- slot-reel-3 : 3번 목포 평화광장 60초 릴스 컷 연결 완료 — 풀버전 안내 -->
+      <div class="slot" id="slot-reel-3">풀버전(4:00 · 29.4MB · 9:16 720×1280 · 2026-12-22_목포_평화광장_4분_러닝_한영.mp4)은 유튜브용 탭 · <a href="https://drive.google.com/file/d/1ak3V46Ls1RX6Ld4uFMWH2-08fhrko4-Z/view?usp=drivesdk">Drive 풀버전 보기</a></div>
+    </article>
+
+    <!-- 4번 봉합투혼 10.22km · 인스타 릴스 60초판 (slot-reel-4 연결 완료) -->
+    <article class="card" id="ig-4">
+      <div class="card-head">
+        <span class="num">4번</span>
+        <div class="head-txt">
+          <h2 class="card-title">봉합투혼 — 얼굴 7cm 봉합, 그래도 10.22km (인스타 릴스 60초판)</h2>
+          <div class="file">2026-12-24_봉합투혼_10.22km_릴스60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="tag done">60초 릴스 컷 준비 완료</span>
+        <span class="chip">릴스 · 56.63초</span>
+        <span class="chip">10.05 MiB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 26. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhaHbygNJKq/">https://www.instagram.com/ahnsooyong/reel/DhaHbygNJKq/</a><br>
+      인스타 릴스 60초 컷 · 하이라이트 4구간(인사 → 얼굴 7cm 봉합 → 얼굴로 먹고 사는데 7cm → 가볍게 10km 뛰고 안녕) · 한·영 자막·소음 제거·BGM 그대로 · 엔딩 3.0초(12월 누적 324.82km 달력 카드) · 지도 없음.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhaHbygNJKq/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1GxWYDSWrETOf3d4WeMPFJ0qvQuueSjTB/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig4-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('ig4-cap', this)">캡션·해시태그 복사</button>
+      </div>
+      <!-- slot-reel-4 : 4번 봉합투혼 60초 릴스 컷 연결 완료 — 풀버전 안내 -->
+      <div class="slot" id="slot-reel-4">풀버전(3:05 · 26.3MB · 9:16 720×1280 · 2026-12-24_봉합투혼_10.22km_러닝_한영.mp4)은 유튜브용 탭 · <a href="https://drive.google.com/file/d/1_QdaC91ySaa6kWwhjyAusL4CG1OxKdL0/view?usp=drivesdk">Drive 풀버전 보기</a></div>
+    </article>
+
+    <!-- 5번 헬스장 · 성탄절 실내러닝 13.23km · 인스타 릴스 60초판 (slot-reel-5 연결 완료) -->
+    <article class="card" id="ig-5">
+      <div class="card-head">
+        <span class="num">5번</span>
+        <div class="head-txt">
+          <h2 class="card-title">헬스장 — 성탄절 실내러닝 13.23km · 첫 Strava (인스타 릴스 60초판)</h2>
+          <div class="file">2026-12-25_성탄절_실내러닝_13.23km_릴스60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="tag done">60초 릴스 컷 준비 완료</span>
+        <span class="chip">릴스 · 53.77초</span>
+        <span class="chip">9.53 MiB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 27. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhbEuBKTeSY/">https://www.instagram.com/ahnsooyong/reel/DhbEuBKTeSY/</a><br>
+      인스타 릴스 60초 컷 · 하이라이트 5구간(처음 온 곳에서 쓰러지면 민폐니까 → 15km 계획 → 일권 만 원 → 야외 러닝이 돈을 벌고 있었어요 → 눈비 속 편한 러닝·감사합니다 안녕) · 13.23km · 6'27"/km · 1:25:22 · 한·영 자막·소음 제거·크리스마스 어쿠스틱 BGM 그대로 · 엔딩 3.0초(안프로 GO하자 인증 카드 338.05km · 13.23km · 3,957.17km) · 지도 없음.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhbEuBKTeSY/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1IynhYnRXY2jjjAojaOYftdK61mdGKG7Z/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig5-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('ig5-cap', this)">캡션·해시태그 복사</button>
+      </div>
+      <!-- slot-reel-5 : 5번 헬스장 60초 릴스 컷 연결 완료 — 풀버전 안내 -->
+      <div class="slot" id="slot-reel-5">풀버전(2:03 · 21.8MB · 9:16 720×1280 · 2026-12-25_성탄절_실내러닝_13.23km_첫스트라바.mp4)은 유튜브용 탭 · <a href="https://drive.google.com/file/d/1oQ0EPrc1pFUsieEBT6wWUqyrWb3U3wgN/view?usp=drivesdk">Drive 풀버전 보기</a></div>
+    </article>
+
+    <!-- 6번 5천원 헬스장 13.55km · 인스타 릴스 60초판 -->
+    <article class="card" id="ig-6">
+      <div class="card-head">
+        <span class="num">6번</span>
+        <div class="head-txt">
+          <h2 class="card-title">5,000원 헬스장에서 13.55km — 돈으로 행복을 살 수 있다 (인스타 릴스 60초판)</h2>
+          <div class="file">2026-12-26_5천원_헬스장_13.55km_인스타릴스_60초_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 인스타 게시 완료</span>
+        <span class="tag done">60초 릴스 컷 준비 완료 · v2(엔딩 5.0초)</span>
+        <span class="chip">릴스 · 62.30초</span>
+        <span class="chip">11.12 MiB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 27. 인스타 릴스 게시 완료 — <a href="https://www.instagram.com/ahnsooyong/reel/DhcO-XZNMgG/">https://www.instagram.com/ahnsooyong/reel/DhcO-XZNMgG/</a><br>
+      인스타 릴스 60초 컷 · 5,000원 자리 → 영수증(1일권 5,000원) → 운동 전 셀카 → 경사 5% 실수(“아, 이걸 0으로 했어야 하는 건데. 역시 영어는 배워놔야 돼요. 아, 바보 같았네요.”) → “돈으로는 못 하는 게 없어요. 돈으로 행복을 살 수 있다. 돈이 최고다.” · 13.55km · 1:22:56 · 6'07"/km · 부주산국민체육센터(88체육관) 실내 러닝머신 · 한·영 자막 · 소음 제거 + 겨울 어쿠스틱 피아노 BGM · 상단 타이틀 · 엔딩 5.0초(안프로 GO하자 인증 카드: 13.55km · 12월 351.60km·42회 · 2026년 3,970.72km·523회) · 지도 없음.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.instagram.com/ahnsooyong/reel/DhcO-XZNMgG/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1ygpOUcoVCkz-I9aHnFk9lC5B_FFfdQhV/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('ig6-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('ig6-cap', this)">캡션·해시태그 복사</button>
+      </div>
+      <!-- slot-reel-6 : 6번 5천원 헬스장 60초 릴스 컷 연결 완료 — 풀버전 안내 -->
+      <div class="slot" id="slot-reel-6">풀버전(10:10 · 82.9MB · 9:16 720×1280 · 2026-12-26_5천원_헬스장_13.55km_유튜브_풀버전_한영.mp4)은 유튜브용 탭 · <a href="https://drive.google.com/file/d/19IxdhhycsAeDuOZOyJw4JtPCm3Yfwiot/view?usp=drivesdk">Drive 풀버전 보기</a></div>
+    </article>
+
+    <div class="folder">
+      <a class="btn" href="https://drive.google.com/drive/folders/1s_mtJAQU-zN9sqkDXf62GfjOGOppinSZ">Google Drive ‘최종 편집 영상’ 폴더 열기</a>
+    </div>
+  </section>
+
+  <!-- ======================= 유튜브용 ======================= -->
+  <section class="panel" id="panel-yt" role="tabpanel">
+    <div class="howto">
+      <b>올리는 순서</b> — ① <b>Drive 영상 보기</b> → 다운로드 ② <b>제목 복사</b>·<b>캡션·해시태그 복사</b> → 유튜브 Studio에 붙여넣기 ③ 업로드.<br>
+      순번은 <b>1번 → 6번</b> 차례대로예요. (게시는 직접)<br>
+      <b>복사 버튼</b>을 누르면 바로 복사되거나, 안 되면 글이 뜨니 <b>길게 눌러 전체 선택 → 복사</b> 하세요.
+    </div>
+
+    <!-- 1번 빈자리 2:08 풀버전 -->
+    <article class="card" id="yt-1">
+      <div class="card-head">
+        <span class="num">1번</span>
+        <div class="head-txt">
+          <h2 class="card-title">빈자리, 그리고 내 삶 — 2:08 풀버전</h2>
+          <div class="file">2026-12-25_빈자리_그리고_내_삶_첫게시물_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">2:08</span>
+        <span class="chip">22.7MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">2026. 12. 26. 공개 (Shorts) — <a href="https://www.youtube.com/shorts/oTay4lAsW4o">https://www.youtube.com/shorts/oTay4lAsW4o</a><br>
+      12/08 차 안 고백 + 12/22 인사 통합 · 한·영 자막 43줄 · 2022년 · 조크 “Not that I'm doing as well as I look, though.” · 엔딩 카드 2026.01.01–12.08 총기록 3,727.07km · 494회 · 평균 6'27"/km · 인스타 릴스도 게시됨(60초판 · <a href="https://www.instagram.com/ahnsooyong/reel/DhZULazKJhf/">instagram.com/ahnsooyong/reel/DhZULazKJhf</a>).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/oTay4lAsW4o">유튜브 Shorts 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1dvbYlfejtEUUSRQPFiGWKAiWVKtdgSLW/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('yt1-title', this)">제목 복사</button>
+        <button class="btn" type="button" onclick="copyKey('yt1-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 2번 목포 갓바위 3분 -->
+    <article class="card" id="yt-2">
+      <div class="card-head">
+        <span class="num">2번</span>
+        <div class="head-txt">
+          <h2 class="card-title">목포 갓바위 — 바다 냄새 맡으며 (3분)</h2>
+          <div class="file">2026-12-22_목포_갓바위_3분_러닝_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">3:00</span>
+        <span class="chip">24.6MB</span>
+        <span class="chip">1:1 정사각 · 720×720</span>
+      </div>
+      <p class="item-desc">2026. 12. 26. 공개 (Shorts · 2:59) — <a href="https://www.youtube.com/shorts/0ZG5nn0QZJs">https://www.youtube.com/shorts/0ZG5nn0QZJs</a><br>
+      소음 제거 + 페이드 전환 + 피아노 BGM · 한·영 자막 58줄 · 갓바위 공원, 바다 냄새, 목포 오시면 한번 들러보세요 · 인스타 릴스도 게시됨(60초판 · <a href="https://www.instagram.com/ahnsooyong/reel/DhZlwoKzO_4/">instagram.com/ahnsooyong/reel/DhZlwoKzO_4</a>).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/0ZG5nn0QZJs">실제 유튜브 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1Fp0XVFkWbdz7pkf4jonc95D8sisVXVmE/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('yt2-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('yt2-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 3번 목포 평화광장 4분 -->
+    <article class="card" id="yt-3">
+      <div class="card-head">
+        <span class="num">3번</span>
+        <div class="head-txt">
+          <h2 class="card-title">목포 평화광장 우레탄길 — 초보 러너 코스 (4분 · 맷돼지 수정본)</h2>
+          <div class="file">2026-12-22_목포_평화광장_4분_러닝_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">4:00</span>
+        <span class="chip">29.4MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">2026. 12. 26. 공개 (일반 동영상) — <a href="https://www.youtube.com/watch?v=Z2qCzFfEE4M">https://www.youtube.com/watch?v=Z2qCzFfEE4M</a><br>
+      <b>‘맷돼지’ 수정본</b> · 편도 2km · 왕복 4km 우레탄길 · 한·영 자막 51줄 · 소음 제거 + BGM · 해군 썰·월 300~400km 포함 · 인스타 릴스도 게시됨(60초판 · <a href="https://www.instagram.com/ahnsooyong/reel/DhZ3ixMzGJd/">instagram.com/ahnsooyong/reel/DhZ3ixMzGJd</a>).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=Z2qCzFfEE4M">실제 유튜브 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1ak3V46Ls1RX6Ld4uFMWH2-08fhrko4-Z/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('yt3-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('yt3-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 4번 봉합투혼 10.22km -->
+    <article class="card" id="yt-4">
+      <div class="card-head">
+        <span class="num">4번</span>
+        <div class="head-txt">
+          <h2 class="card-title">봉합투혼 — 얼굴 7cm 봉합, 그래도 10.22km (3:05)</h2>
+          <div class="file">2026-12-24_봉합투혼_10.22km_러닝_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">3:05</span>
+        <span class="chip">26.3MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">2026. 12. 26. 공개 (일반 동영상 · 3:05) — <a href="https://www.youtube.com/watch?v=wriC8Xy_28o">https://www.youtube.com/watch?v=wriC8Xy_28o</a><br>
+      한·영 자막 57줄 · 소음 제거 + BGM · 삼성헬스 기록 카드 2장(10.22km · 1:20:51 · 7'54"/km / 12월 누적 324.82km) 포함 · 지도 없음 · 인스타 릴스도 게시됨(60초판 · <a href="https://www.instagram.com/ahnsooyong/reel/DhaHbygNJKq/">instagram.com/ahnsooyong/reel/DhaHbygNJKq</a>).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=wriC8Xy_28o">실제 유튜브 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1_QdaC91ySaa6kWwhjyAusL4CG1OxKdL0/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('yt4-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('yt4-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 5번 헬스장 · 성탄절 실내러닝 13.23km -->
+    <article class="card" id="yt-5">
+      <div class="card-head">
+        <span class="num">5번</span>
+        <div class="head-txt">
+          <h2 class="card-title">헬스장 — 성탄절 실내러닝 13.23km · 첫 Strava (2:03)</h2>
+          <div class="file">2026-12-25_성탄절_실내러닝_13.23km_첫스트라바.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">2:03</span>
+        <span class="chip">21.8MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">2026. 12. 27. 공개 (Shorts · 2:03) — <a href="https://www.youtube.com/shorts/GiaRCcPSp8s">https://www.youtube.com/shorts/GiaRCcPSp8s</a><br>
+      13.23km · 6'27"/km · 1:25:22 · 한·영 자막 39줄 · 크리스마스 어쿠스틱 BGM · 12월 누적 338.05km · 2026년 누적 3,957.17km · 지도 없음 · 인스타 릴스도 게시됨(60초판 · <a href="https://www.instagram.com/ahnsooyong/reel/DhbEuBKTeSY/">instagram.com/ahnsooyong/reel/DhbEuBKTeSY</a>).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/GiaRCcPSp8s">실제 유튜브 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1oQ0EPrc1pFUsieEBT6wWUqyrWb3U3wgN/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('yt5-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('yt5-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 6번 5천원 헬스장 13.55km · 10:10 풀버전 + 유튜브 전용 썸네일 -->
+    <article class="card" id="yt-6">
+      <div class="card-head">
+        <span class="num">6번</span>
+        <div class="head-txt">
+          <h2 class="card-title">5,000원 헬스장에서 13.55km — 돈으로 행복을 살 수 있다 (10:10 풀버전)</h2>
+          <div class="file">2026-12-26_5천원_헬스장_13.55km_유튜브_풀버전_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="chip">10:10</span>
+        <span class="chip">82.9MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+        <span class="chip">전용 썸네일 1280×720</span>
+      </div>
+      <p class="item-desc">2026. 12. 27. 공개 (일반 동영상 · 10:10) — <a href="https://www.youtube.com/watch?v=QZQzdcnZDvc">https://www.youtube.com/watch?v=QZQzdcnZDvc</a><br>
+      아침 눈·‘제 정원입니다’ → 겨울 장마·지구가 아픈 이야기 → 오후 부주산국민체육센터 5,000원 일권 → 러닝머신 13.55km · 1:22:56 · 6'07"/km → 경사 5% 실수 → ‘여기가 5천 원 자리입니다’ → 기모·싱글렛 준비 → ‘뒤로 쓸려 넘어갈까 봐’·TV·공기 → 샤워·옷 → 고어텍스 비옷·등산복·신발 말리기 → ‘돈으로 행복을 살 수 있다’ → 신발 이야기 → 시설 투어·수영장 사물함 → 1층 직원 문의(평일 오전 6시~오후 10시) → 자유수영 시간표 → ‘그럼 안녕!’ · 10분 확장판(중간 중복 인사 컷 — 시작·마무리 인사는 맨 앞·맨 뒤 1번만) · 한·영 자막 180줄 · 소음 제거 + 겨울 어쿠스틱 피아노 BGM · 영수증 카드번호·승인번호 모자이크 · 엔딩 5.0초(안프로 GO하자 인증 카드: 13.55km · 12월 351.60km·42회 · 2026년 3,970.72km·523회) · 유튜브 전용 썸네일 1280×720 별도 제작.<br>
+      전용 썸네일 파일: 2026-12-26_5천원_헬스장_13.55km_유튜브_썸네일.jpg — <a href="https://drive.google.com/file/d/14eg-XVuEpDeqgatZWu3Jrzsu5M1Fw8zx/view?usp=drivesdk">보기</a> · <a href="https://drive.google.com/uc?export=download&amp;id=14eg-XVuEpDeqgatZWu3Jrzsu5M1Fw8zx">다운로드</a></p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/watch?v=QZQzdcnZDvc">실제 유튜브 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/19IxdhhycsAeDuOZOyJw4JtPCm3Yfwiot/view?usp=drivesdk">Drive 풀버전 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/14eg-XVuEpDeqgatZWu3Jrzsu5M1Fw8zx/view?usp=drivesdk">썸네일 보기</a>
+        <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=14eg-XVuEpDeqgatZWu3Jrzsu5M1Fw8zx">썸네일 다운로드</a>
+        <button class="btn" type="button" onclick="copyKey('yt6-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('yt6-cap', this)">설명 복사</button>
+      </div>
+    </article>
+
+    <div class="folder">
+      <a class="btn" href="https://drive.google.com/drive/folders/1s_mtJAQU-zN9sqkDXf62GfjOGOppinSZ">Google Drive ‘최종 편집 영상’ 폴더 열기</a>
+    </div>
+    <p class="footnote">채널: 유튜브 <b>@48polska</b> · 인스타그램 <b>ahnsooyong</b> — Nothing special. I run. I find stocks. I live.</p>
+  </section>
+
+  <!-- ======================= 쇼츠 ======================= -->
+  <section class="panel" id="panel-shorts" role="tabpanel">
+    <div class="howto">
+      <b>쇼츠</b>는 30~60초 짧은 임팩트 컷입니다. ① <b>Drive 영상 보기</b> → 다운로드 ② <b>캡션·해시태그 복사</b> ③ 유튜브 Shorts나 인스타 릴스에 업로드.<br>
+      인스타용·유튜브용의 <b>1번~5번</b>과 별도로, 짧은 쇼츠는 이 탭에서 <b>쇼츠 1번, 2번…</b> 순번으로 늘어납니다.<br>
+      <b>복사 버튼</b>을 누르면 바로 복사되거나, 안 되면 글이 뜨니 <b>길게 눌러 전체 선택 → 복사</b> 하세요.<br>
+      <b>해시태그는 인스타 제한(최대 5개)에 맞춰 5개씩</b>으로 정리돼 있어요.
+    </div>
+
+    <!-- 쇼츠 1번 화이트크리스마스 눈길혼잣말 -->
+    <article class="card" id="shorts-1">
+      <div class="card-head">
+        <span class="num shorts">쇼츠 1번</span>
+        <div class="head-txt">
+          <h2 class="card-title">화이트크리스마스 눈길 혼잣말 (한·영, 36.57초)</h2>
+          <div class="file">2026-12-25_화이트크리스마스_눈길혼잣말_쇼츠_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="tag done">✅ 인스타 릴스 게시 완료</span>
+        <span class="chip">36.57초</span>
+        <span class="chip">6.7MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 27. 05:40 공개 (Shorts · 0:37) — <a href="https://www.youtube.com/shorts/Po8XPGIgRpE">https://www.youtube.com/shorts/Po8XPGIgRpE</a><br>
+      ✅ 2026. 12. 27. 05:41 인스타 릴스 게시 완료 (36.57초) — <a href="https://www.instagram.com/ahnsooyong/reel/DhbO3ouT5zI/">https://www.instagram.com/ahnsooyong/reel/DhbO3ouT5zI/</a><br>
+      ‘이브날’ 자막 수정본 · 한·영 자막 11줄 · 크리스마스 어쿠스틱 BGM · 눈 내리는 밤 차 안 혼잣말 · 인스타 캡션·해시태그는 아래 ‘캡션·해시태그 복사’와 동일(5개: #화이트크리스마스 #눈길 #혼잣말 #일상 #ahnsooyong).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/Po8XPGIgRpE">실제 유튜브 보기</a>
+        <a class="btn" href="https://www.instagram.com/ahnsooyong/reel/DhbO3ouT5zI/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/1aI9QkW3Ut0CTnxYAAzlBmzYI7j8-x8-Y/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('sh1-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('sh1-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <!-- 쇼츠 2번 일상 러닝 유튜버 시작 -->
+    <article class="card" id="shorts-2">
+      <div class="card-head">
+        <span class="num shorts">쇼츠 2번</span>
+        <div class="head-txt">
+          <h2 class="card-title">일상 러닝 유튜버, 시작합니다 (한·영, 35.47초)</h2>
+          <div class="file">2026-12-26_일상러닝유튜버_시작_쇼츠_한영.mp4</div>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="tag done">✅ 유튜브 게시 완료</span>
+        <span class="tag done">✅ 인스타 릴스 게시 완료</span>
+        <span class="chip">유튜브 Shorts + 인스타 릴스 동시용</span>
+        <span class="chip">35.47초</span>
+        <span class="chip">6.6MB</span>
+        <span class="chip">9:16 · 720×1280</span>
+      </div>
+      <p class="item-desc">✅ 2026. 12. 27. 09:54 공개 (Shorts · 0:35) — <a href="https://www.youtube.com/shorts/H3FGcraaELg">https://www.youtube.com/shorts/H3FGcraaELg</a><br>
+      ✅ 2026. 12. 27. 09:55 인스타 릴스 게시 완료 (35.47초) — <a href="https://www.instagram.com/ahnsooyong/reel/DhbsAFOts_h/">https://www.instagram.com/ahnsooyong/reel/DhbsAFOts_h/</a><br>
+      눈 내리는 아침, 3년 만에 다시 인터넷으로 나를 표현하는 순간 · 폭설에 외상 · ‘날씨 죽인다!’ 반어 · 한·영 자막 11줄 · 상단 타이틀 · 앰비언트 피아노 BGM · 번호판 모자이크 · 엔딩 3.0초(안프로 GO하자).</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.youtube.com/shorts/H3FGcraaELg">실제 유튜브 보기</a>
+        <a class="btn" href="https://www.instagram.com/ahnsooyong/reel/DhbsAFOts_h/">실제 인스타 릴스 보기</a>
+        <a class="btn" href="https://drive.google.com/file/d/13_hgNUGusiCWnlb4N6v7vWPVmpOBCW42/view?usp=drivesdk">Drive 영상 보기</a>
+        <button class="btn" type="button" onclick="copyKey('sh2-title', this)">제목 복사</button>
+        <button class="btn full" type="button" onclick="copyKey('sh2-cap', this)">캡션·해시태그 복사</button>
+      </div>
+    </article>
+
+    <div class="folder">
+      <a class="btn" href="https://drive.google.com/drive/folders/1s_mtJAQU-zN9sqkDXf62GfjOGOppinSZ">Google Drive ‘최종 편집 영상’ 폴더 열기</a>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-box">
+    <div class="sheet-title" id="sheet-title">복사할 내용</div>
+    <div class="sheet-hint" id="sheet-hint">아래 글을 길게 눌러 ‘전체 선택 → 복사’ 하세요.</div>
+    <textarea id="sheet-text" readonly></textarea>
+    <button class="btn primary" type="button" onclick="closeSheet()">닫기</button>
+  </div>
+</div>
+
+<script>
+var TEXT = {
+  'ig1-title': '빈자리, 그리고 내 삶 (The Empty Seat, and My Own Life) | 안프로 GO하자',
+  'ig1-cap': `빈자리, 그리고 내 삶.
+
+2027년, 다시 뛰는 해. 오늘부터 제가 좋아하는 달리기를 시작할 때 항상 여러분들과 함께하겠습니다.
+
+▶ 풀버전은 유튜브 @48polska 에서 보실 수 있어요!
+▶ 빈자리 풀버전 (2:08) https://www.youtube.com/shorts/oTay4lAsW4o
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #48polska #안프로GO하자 #ahnsooyong`,
+
+  'ig2-title': '목포 갓바위, 바다 냄새 맡으며 (Mokpo Gatbawi, a walk with the sea air) | 안프로 GO하자',
+  'ig2-cap': `목포 갓바위 공원.
+
+바닷가에서 50년을 살다 보니, 정작 바다의 소중함은 잘 몰랐어요.
+유럽에서 가족과 잠깐 지낼 때, 내륙에 살다 보니 이 냄새가 그립더라고요.
+목포에 오신다면 달리기도 즐기시고, 갓바위에도 한번 들러보세요.
+
+▶ 갓바위 풀버전 (3:00) https://www.youtube.com/shorts/0ZG5nn0QZJs
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #목포갓바위 #갓바위공원 #ahnsooyong`,
+
+  'ig3-title': '목포 평화광장 우레탄길, 초보 러너 코스 (Mokpo Peace Plaza, a beginner\'s run) | 안프로 GO하자',
+  'ig3-cap': `목포 평화광장 우레탄길 · 편도 2km · 왕복 4km.
+
+달리기를 처음 시작하는 분, 맷돼지 러너라면 아스팔트보다 우레탄길이 좋습니다.
+7분 30초~8분 페이스면 왕복 28분. 목포의 아주 좋은 러닝 코스입니다.
+
+▶ 평화광장 풀버전 (4:00) https://www.youtube.com/watch?v=Z2qCzFfEE4M
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝코스 #목포평화광장 #ahnsooyong`,
+
+  'ig4-title': '봉합투혼 10.22km — 얼굴 7cm 봉합, 그래도 가볍게 10km | 안프로 GO하자',
+  'ig4-cap': `10.22km · 7'54"/km · Dec 324.82km
+
+얼굴 7cm 봉합, 어제는 못 뛰었고 오늘은 가볍게 10km.
+A light run nearby.
+
+▶ 봉합투혼 풀버전 (3:05) https://www.youtube.com/watch?v=wriC8Xy_28o
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝기록 #10km #ahnsooyong`,
+
+  'ig5-title': '헬스장 성탄절 실내러닝 13.23km (Christmas Day Treadmill Run · 첫 Strava) | 안프로 GO하자',
+  'ig5-cap': `13.23km · 6'27"/km · 1:25:22
+
+성탄절, 눈비 대신 러닝머신. 10년 만의 헬스장, 첫 Strava 러닝. 12월 누적 338.05km.
+Christmas Day. Treadmill, first Strava run.
+
+▶ 헬스장 성탄절 실내러닝 (2:03) https://www.youtube.com/shorts/GiaRCcPSp8s
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝머신 #러닝기록 #ahnsooyong`,
+
+  'yt1-title': '빈자리, 그리고 내 삶 (The Empty Seat, and My Own Life) | 안프로 GO하자',
+  'yt1-cap': `빈자리, 그리고 내 삶.
+
+2027년, 다시 뛰는 해.
+오늘부터 제가 좋아하는 달리기를 시작할 때 항상 여러분들과 함께하겠습니다.
+
+Nothing special. I run. I find stocks. I live.
+— 안프로 GO하자 · @48polska
+
+#러닝 #매일달리기 #안프로GO하자 #ahnsooyong #48polska #running #dailyrun #newyear2027`,
+
+  'yt2-title': '목포 갓바위, 바다 냄새 맡으며 (Mokpo Gatbawi, a walk with the sea air) | 안프로 GO하자',
+  'yt2-cap': `목포 갓바위 공원.
+
+바닷가에서 50년을 살다 보니, 정작 바다의 소중함은 잘 몰랐어요.
+유럽에서 가족과 잠깐 지낼 때, 내륙에 살다 보니 이 냄새가 그립더라고요.
+목포에 오신다면 달리기도 즐기시고, 갓바위에도 한번 들러보세요.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #목포갓바위 #갓바위공원 #ahnsooyong #48polska #Mokpo #Gatbawi`,
+
+  'yt3-title': '목포 평화광장 우레탄길, 초보 러너 코스 (Mokpo Peace Plaza, a beginner\'s run) | 안프로 GO하자',
+  'yt3-cap': `목포 평화광장 우레탄길 · 편도 2km · 왕복 4km.
+
+달리기를 처음 시작하는 분, 맷돼지 러너라면 아스팔트보다 우레탄길이 좋습니다.
+7분 30초~8분 페이스면 왕복 28분. 목포의 아주 좋은 러닝 코스입니다.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝코스 #목포평화광장 #ahnsooyong #48polska`,
+
+  'yt4-title': '봉합투혼 10.22km — 얼굴 7cm 봉합, 그래도 가볍게 10km | 안프로 GO하자',
+  'yt4-cap': `10.22km · 7'54"/km · Dec 324.82km
+
+얼굴 7cm 봉합, 어제는 못 뛰었고 오늘은 가볍게 10km.
+A light run nearby.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝기록 #10km #ahnsooyong #48polska`,
+
+  'yt5-title': '헬스장 성탄절 실내러닝 13.23km (Christmas Day Treadmill Run · 첫 Strava) | 안프로 GO하자',
+  'yt5-cap': `13.23km · 6'27"/km · 1:25:22
+
+성탄절, 눈비 대신 러닝머신. 10년 만의 헬스장, 첫 Strava 러닝. 12월 누적 338.05km.
+Christmas Day. Treadmill, first Strava run.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝머신 #러닝기록 #ahnsooyong #48polska`,
+
+  'ig6-title': '5,000원 헬스장에서 13.55km — 돈으로 행복을 살 수 있다 (A 5,000-Won Gym, 13.55 km) | 안프로 GO하자',
+  'ig6-cap': `5,000원 헬스장에서 13.55km · 6'07"/km · 1:22:56
+
+눈 오는 토요일, 부주산국민체육센터 5,000원 일권으로 러닝머신 13.55km.
+“아, 이걸 0으로 했어야 하는 건데. 역시 영어는 배워놔야 돼요. 아, 바보 같았네요.”
+“돈으로는 못 하는 게 없어요. 돈으로 행복을 살 수 있다. 돈이 최고다.”
+
+▶ 풀버전은 유튜브 @48polska 에서 보실 수 있어요!
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#러닝 #매일달리기 #러닝머신 #러닝기록 #ahnsooyong`,
+
+  'yt6-title': '5,000원 헬스장에서 13.55km — “돈으로 행복을 살 수 있다” | 안프로 GO하자',
+  'yt6-cap': `5,000원 헬스장에서 13.55km · 1:22:56 · 6'07"/km
+2026.12.26 (토) · 부주산국민체육센터 (88체육관) · 실내 러닝머신 · Strava
+
+눈 오는 토요일 아침, “제 정원입니다.”
+그리고 5,000원 일권으로 오른 부주산국민체육센터.
+경사 5%로 잘못 시작한 러닝머신에서 13.55km.
+“돈으로는 못 하는 게 없어요. 돈으로 행복을 살 수 있다. 돈이 최고다.”
+— 안 되는 것도 있지만, 있으면 없는 것보다 훨씬 낫다.
+
+0:00 아침 — 눈, “제 정원입니다”
+0:25 겨울 장마, 그리고 지구가 아픈 이야기
+1:39 “노가다 뛰러 가는 사람처럼”
+1:57 운동 전 셀카 · 14:46 영수증 (1일권 5,000원)
+2:23 “이게 5로 되어 있네요” — 경사 5%의 실수
+2:54 머신 15.3km vs 스트라바 13.4km
+3:30 “여기가 5천 원 자리입니다”
+3:49 기모 준비 · 싱글렛 · 반값 만족도
+4:36 뒤로 쓸려 넘어갈까 봐 · 가장 강력한 단점 — 공기
+5:33 “나름 나쁘지 않아요” · 샤워·옷 이야기
+5:45 월요일까지는 · 내일 하루 남았네요
+6:07 비 올 때 고어텍스 옷을 입고 · 지하주차장 50바퀴
+6:19 고어텍스 비옷·등산복 · 또 신발 말리고
+6:42 오늘 내 돈은 소액이지만 · 돈으로 행복을 살 수 있어요
+7:14 신발 이야기 — 카본화 · 보메로 18
+7:51 시설 투어 — 운동복·사물함·샤워장
+8:45 1층 직원 문의 — 평일 오전 6시~오후 10시
+9:07 “아주 나쁘지 않네요” · 신발을 놓고 왔네요
+9:27 자유수영 시간표 — “바보처럼 계속 물어봤네”
+9:54 기가 막히네요 · 그럼 안녕!
+10:05 엔딩 — 안프로 GO하자 (5.0초)
+
+Nothing special. I run. I find stocks. I live.
+— 안프로 GO하자 · @48polska
+
+#러닝 #매일달리기 #러닝머신 #러닝기록 #ahnsooyong #48polska #running #dailyrun`,
+
+  'sh1-title': '화이트크리스마스 눈길 혼잣말 (A White Christmas, Complaining in the Snow) | 안프로 GO하자',
+  'sh1-cap': `크리스마스에 눈이 와야 화이트 크리스마스잖아.
+아무 약속도 없는데, 외상까지 입었는데 화이트 크리스마스라니.
+짜증나. 미쳐버리겠다, 진짜.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#화이트크리스마스 #눈길 #혼잣말 #일상 #ahnsooyong`,
+
+  'sh2-title': '일상 러닝 유튜버, 시작합니다 (Starting My Daily Running YouTube Channel) | 안프로 GO하자',
+  'sh2-cap': `3년 만에, 4년 만에 — 인터넷으로 나를 표현하는 시기가 정말 기가 막히네요.
+폭설에 외상. 뒤로 넘어져도 코가 깨진단 말이 맞죠?
+돌아버리겠네, 돌아버리겠어. 날씨 죽인다!
+
+그래도 오늘부터, 일상 러닝 유튜버 시작합니다.
+
+Nothing special. I run. I find stocks. I live. — 안프로 GO하자 · @48polska
+#일상러닝 #러닝유튜버 #매일달리기 #겨울러닝 #ahnsooyong`
+};
+
+var toastTimer = null;
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 1900);
+}
+
+function doneCopy(btn) {
+  toast('복사 완료! 붙여넣기 하세요');
+  if (btn) {
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.classList.add('copied');
+    btn.textContent = '복사됨 ✓';
+    setTimeout(function () { btn.classList.remove('copied'); btn.textContent = old; }, 1500);
+  }
+}
+
+function closeSheet() {
+  document.getElementById('sheet').hidden = true;
+}
+
+// 이 화면(WebView)에는 클립보드 API가 없어서, 선택한 글자를 execCommand('copy')로
+// 복사해 보고, 안 되면 글을 보여 주는 시트를 열어 길게 눌러 복사하게 한다.
+function copyKey(key, btn) {
+  var text = TEXT[key];
+  if (!text) return;
+  var s = document.getElementById('sheet');
+  var ta = document.getElementById('sheet-text');
+  var title = (key.indexOf('-title') > -1) ? '제목' : '캡션·해시태그';
+  document.getElementById('sheet-title').textContent = title;
+  document.getElementById('sheet-hint').textContent = '아래 글을 길게 눌러 ‘전체 선택 → 복사’ 하세요.';
+  ta.value = text;
+  s.hidden = false;
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, text.length); } catch (e) {}
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  if (ok) {
+    s.hidden = true;
+    doneCopy(btn);
+  } else {
+    document.getElementById('sheet-hint').textContent = '이 화면은 자동 복사가 안 돼요 — 아래 글을 길게 눌러 ‘전체 선택 → 복사’ 하세요.';
+  }
+}
+
+function switchTab(t) {
+  ['ig', 'yt', 'shorts'].forEach(function (k) {
+    document.getElementById('tab-' + k).setAttribute('aria-selected', String(k === t));
+    document.getElementById('panel-' + k).classList.toggle('active', k === t);
+  });
+  try { sessionStorage.setItem('run-hub-tab', t); } catch (e) {}
+}
+var savedTab = null;
+try { savedTab = sessionStorage.getItem('run-hub-tab'); } catch (e) {}
+if (savedTab === 'yt' || savedTab === 'shorts') switchTab(savedTab);
+</script>
+<script>
+/* 러닝·인스타함 PWA — Service Worker 등록 (하위 경로 /insta/ 스코프) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
