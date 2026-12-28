@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>안프로 GO하자</title>
+<title>안프로러닝GO</title>
 <style>
   /*
    * own-look — what this page could be, three unlike things:
@@ -733,13 +733,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GO하자">
+<meta name="apple-mobile-web-app-title" content="안프로러닝GO">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand-block">
-      <h1>안프로 GO하자</h1>
+      <h1>안프로러닝GO</h1>
       <div class="brand-en">Nothing special. I run. I find stocks. I live.</div>
     </div>
     <div class="top-sub"><span class="ts-date">2026.12.25 기준</span><span class="ts-tag">공개 안전판 · 사진·GPS 제외</span></div>
@@ -1204,7 +1204,7 @@
 
       <div class="d-sec">
         <div class="d-sec-head"><h3>인스타·유튜브 영상</h3><span>사진·영상 첨부 후 요청</span></div>
-        <a class="btn prompt-btn" id="detailPromptLink" href="prompt:안프로 GO하자에서 지금 열어 둔 날짜의 사진·영상·GPS로 인스타·유튜브용 완성본을 만들어 구글 드라이브와 러닝·인스타함에 보관해 주세요.">🎬 인스타·유튜브 영상 제작 요청</a>
+        <a class="btn prompt-btn" id="detailPromptLink" href="prompt:안프로러닝GO에서 지금 열어 둔 날짜의 사진·영상·GPS로 인스타·유튜브용 완성본을 만들어 구글 드라이브와 러닝·인스타함에 보관해 주세요.">🎬 인스타·유튜브 영상 제작 요청</a>
         <p class="tiny">누른 날짜(세션 ID)를 자동으로 저장해 두고, 그 세션의 사진·영상·GPS로 완성본을 만들어 구글 드라이브와 러닝·인스타함에 보관해요.</p>
       </div>
     </div>
@@ -3175,8 +3175,8 @@
 
   const FONT_NUM = '"Barlow Condensed", "Pretendard", "Apple SD Gothic Neo", sans-serif';
   const FONT_SANS = '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
-  const BRAND_LINE = "안프로 GO하자 · @48polska";
-  const BRAND_TITLE = "안프로 GO하자";
+  const BRAND_LINE = "안프로러닝GO · @48polska";
+  const BRAND_TITLE = "안프로러닝GO";
   const BRAND_SUB = "Nothing special. I run. I find stocks. I live. · @48polska";
 
   let certRecId = ss.get("cm2_cert_rec", "gps-namak-gym-loop");
@@ -4789,7 +4789,7 @@
 
   function detailSummaryText(rec) {
     const lines = [];
-    lines.push("안프로 GO하자 · " + (rec.date ? dateKo(rec.date) + (rec.time ? " " + rec.time : "") : (rec.title || "기록")));
+    lines.push("안프로러닝GO · " + (rec.date ? dateKo(rec.date) + (rec.time ? " " + rec.time : "") : (rec.title || "기록")));
     const parts = [];
     if (rec.date && rec.title) parts.push(rec.title);
     parts.push(fmtKm(rec.km) + " km");
