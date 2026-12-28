@@ -1,6 +1,6 @@
-# 안프로러닝GO — 공개 안전판 PWA
+# 안프로 런GO — 공개 안전판 PWA
 
-`안프로러닝GO` 러닝 기록 앱의 **공개(GitHub Pages) 안전판**입니다.
+`안프로 런GO` 러닝 기록 앱의 **공개(GitHub Pages) 안전판**입니다.
 
 - 기록: 2026년 러닝 3,984.41km · 524회, 달력, 기록 카드 (`+ 새 기록 추가`, 브라우저 localStorage 저장)
 - 인증: 인증 카드 캔버스(코스 지점 기반), 캡션 복사
@@ -15,7 +15,7 @@
 
 ## 구성
 
-- `index.html` — 안프로러닝GO (PWA 메타·Service Worker 등록 포함)
-- `manifest.json` — 앱 이름 `안프로러닝GO`, `short_name` `안프로러닝GO`, `display: standalone`
+- `index.html` — 안프로 런GO (PWA 메타·Service Worker 등록 포함)
+- `manifest.json` — 앱 이름 `안프로 런GO`, `short_name` `안프로 런GO`, `display: standalone`
 - `icon-192.png`, `icon-512.png` — 다크 네이비 + 시안 `GO` 모노그램
 - `sw.js` — 오프라인 캐시 Service Worker

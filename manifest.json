@@ -1,7 +1,7 @@
 {
-  "name": "안프로러닝GO",
-  "short_name": "안프로러닝GO",
-  "description": "안프로러닝GO — 러닝 기록·인증 카드·코스 지도 (공개 안전판)",
+  "name": "안프로 런GO",
+  "short_name": "안프로 런GO",
+  "description": "안프로 런GO — 러닝 기록·인증 카드·코스 지도 (공개 안전판)",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
