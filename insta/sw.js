@@ -1,5 +1,5 @@
-/* 러닝·인스타함 — 공개 PWA Service Worker (하위 경로 /insta/ · 오프라인 캐시 · v1) */
-const CACHE = "anpro-insta-v1";
+/* 러닝·인스타함 — 공개 PWA Service Worker (하위 경로 /insta/ · 오프라인 캐시 · v2) */
+const CACHE = "anpro-insta-v2";
 const ASSETS = [
   "./",
   "./index.html",
