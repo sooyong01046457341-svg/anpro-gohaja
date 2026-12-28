@@ -1,5 +1,5 @@
-/* 안프로 런GO — 공개 안전판 PWA Service Worker (초경량 오프라인 캐시 · v5) */
-const CACHE = "anpro-gohaja-v5";
+/* 안프로 런GO — 공개 안전판 PWA Service Worker (초경량 오프라인 캐시 · v6) */
+const CACHE = "anpro-gohaja-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,7 +27,7 @@ self.addEventListener("activate", (event) => {
       })
       .then((upgraded) =>
         self.clients.claim().then(() =>
-          // 옛 캐시(v4 이하)에서 새 캐시(v5)로 올라가는 순간, 이미 열려 있는 화면도 새 HTML로 한 번 다시 연다.
+          // 옛 캐시(v5 이하)에서 새 캐시(v6)로 올라가는 순간, 이미 열려 있는 화면도 새 HTML로 한 번 다시 연다.
           // (client.navigate 완료를 waitUntil로 기다리면 활성화가 막혀 새 페이지 로드가 멈추므로 기다리지 않는다)
           upgraded
             ? self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {

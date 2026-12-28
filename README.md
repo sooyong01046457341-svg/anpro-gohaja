@@ -17,5 +17,5 @@
 
 - `index.html` — 안프로 런GO (PWA 메타·Service Worker 등록 포함)
 - `manifest.json` — 앱 이름 `안프로 런GO`, `short_name` `안프로 런GO`, `display: standalone`
-- `icon-192.png`, `icon-512.png` — 다크 네이비 + 시안 `GO` 모노그램
+- `icon-192.png`, `icon-512.png` — 오프화이트 + 로열 블루 `GO` 모노그램(앰버 레인)
 - `sw.js` — 오프라인 캐시 Service Worker
